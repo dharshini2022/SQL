@@ -1,0 +1,46 @@
+**Multi-Table JOINs**
+
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    City VARCHAR(50)
+);
+
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATE,
+    Amount DECIMAL(10,2),
+    CustomerID INT,
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+INSERT INTO Customers (CustomerID, Name, City) VALUES
+(1, 'Asha', 'Chennai'),
+(2, 'Ravi', 'Bangalore'),
+(3, 'Meena', 'Hyderabad');
+
+INSERT INTO Orders (OrderID, OrderDate, Amount, CustomerID) VALUES
+(101, '2026-04-01', 5000, 1),
+(102, '2026-04-02', 3000, 1),
+(103, '2026-04-03', 7000, 2),
+(104, '2026-04-04', 2000, NULL);
+
+SELECT c.Name, o.OrderID, o.Amount
+FROM Customers c
+INNER JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+
+SELECT c.Name, o.OrderID, o.Amount
+FROM Customers c
+LEFT JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+
+SELECT c.Name, o.OrderID, o.Amount
+FROM Customers c
+RIGHT JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+
+SELECT c.Name, o.OrderID, o.Amount
+FROM Customers c
+CROSS JOIN Orders o
+ON c.CustomerID = o.CustomerID;

@@ -1,0 +1,13 @@
+SELECT Dept, COUNT(*) AS SalesEmployees
+FROM Employee
+GROUP BY Dept
+HAVING Dept = 'Sales';
+
+Select Dept, AVG(Salary) AS AvgDeptSal
+FROM Employee
+GROUP BY Dept;
+
+SELECT Dept, SUM(Salary) AS TotalDeptSal
+FROM Employee
+GROUP BY Dept;
+

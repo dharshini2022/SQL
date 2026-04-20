@@ -1,0 +1,13 @@
+**Basic Filtering and Sorting**
+
+INSERT INTO Employee VALUES
+(5,"S1","Sales",50000),
+(6,"S2","Sales",80000),
+(7,"namee4","Sales",60000),
+(8,"S5","Sales",50000);
+
+SELECT * FROM Employee;
+
+SELECT * FROM Employee
+WHERE Dept = "Sales" AND Salary > 50000
+ORDER BY Name;

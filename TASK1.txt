@@ -1,0 +1,21 @@
+**Creating and Populating Tables**
+
+CREATE DATABASE Presidio
+    DEFAULT CHARACTER SET = 'utf8mb4';
+
+Use Presidio;
+
+CREATE TABLE Employee(
+    EmpID int PRIMARY KEY,
+    Name Varchar(50) NOT NULL,
+    Dept VARCHAR(30) NOT NULL,
+    Salary int CHECK(Salary > 0) NOT NULL
+);
+
+INSERT INTO Employee VALUES
+(1,"Name1","HR",50000),
+(2,"Manager1","Manager",80000),
+(3,"SDE1","SDE",60000),
+(4,"SDET","SDET",50000);
+
+SELECT * FROM Employee;
