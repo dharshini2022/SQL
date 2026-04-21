@@ -1,0 +1,36 @@
+**WINDOW FUNCTIONS AND RANK**
+
+-- ROW_NUMBER : no ties
+SELECT name, dept, salary,
+ROW_NUMBER() OVER (ORDER BY Salary DESC) AS `rank`
+FROM Employee;
+
+-- RANK : ties included but not continuous
+SELECT name, dept, salary,
+RANK() OVER (ORDER BY Salary DESC) AS `rank`
+FROM Employee;
+
+-- DENSE_RANK : ties included and the values are continuous
+SELECT name, dept, salary,
+DENSE_RANK() OVER (ORDER BY Salary DESC) AS `rank`
+FROM Employee;
+
+-- LAG(Column, OFFSet, Value) : to retrieve previous rows (offset rows backwards and the value at Column is retrieved.) "Value" is default value when no value is retrieved.
+-- To Print the Previous orders of the custoemr
+SELECT c.Name, o.OrderDate,
+LAG (o.OrderDate,1,"No Prev Order") OVER (ORDER By OrderDate) AS `Previous Orders`
+FROM Customers c INNER JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+
+-- LEAD (Column, OFFSet, Value) : same as Lag but moves forward
+-- to print the next order of the customer
+SELECT c.Name, o.OrderDate,
+LEAD(o.OrderDate,1,"No Next Order") OVER (ORDER BY o.OrderDate) AS `Next Order`
+FROM Customers c JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+
+-- PARTITION BY : to rank the rows based on a column
+-- To Rank the employees with respect to their dept in descending order of their salaries.
+SELECT name, dept, salary,
+ROW_NUMBER() OVER (PARTITION BY dept ORDER BY Salary DESC)
+FROM Employee;

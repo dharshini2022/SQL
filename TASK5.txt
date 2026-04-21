@@ -1,0 +1,9 @@
+**Subqueries and Nested Queries**
+
+-- Subqueries in WHERE : Details of employees with avg salary greater than dept avg sal
+SELECT * FROM Employee e
+WHERE Salary > (SELECT AVG(Salary) FROM Employee WHERE e.DEPT = DEPT);
+
+-- Subquries in SELECT : Added last order date of a customer as an additional field
+SELECT c.Name, c.City, (SELECT MAX(OrderDate) FROM Orders o WHERE o.CustomerID = c.CustomerID) AS LastOrderDate
+FROM Customers c;

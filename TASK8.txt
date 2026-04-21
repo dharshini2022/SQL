@@ -1,0 +1,40 @@
+-- TASK 8
+--CTE (Common Table Expression) : It Creates a Temp view to be used for another view
+-- TASK : to print the dept details whose avg sal > 50000
+
+-- METHOD 1 : Without CTE : can get messy with complex logic
+SELECT dept, AVG(Salary)
+FROM Employee
+GROUP BY dept
+HAVING AVG(Salary) > 50000;
+
+-- METHOD 2 : With CTE
+WITH avg_dept AS (
+    SELECT dept, AVG(Salary) AS 'AVGSAL'
+    FROM Employee
+    GROUP BY dept
+)
+SELECT * FROM avg_dept WHERE AVGSAL > 50000;
+
+-- TASK 2: 2 Highest paid employee per dept
+-- This retrives overall 2 data only
+SELECT name, dept, salary,
+ROW_NUMBER() OVER (PARTITION BY dept ORDER BY Salary DESC)
+FROM Employee
+LIMIT 2;
+
+-- Correct code without CTE
+SELECT * FROM (
+    SELECT name, dept, salary,
+    ROW_NUMBER() OVER (PARTITION BY dept ORDER BY Salary DESC) AS `rnk`
+    FROM Employee
+) as ranked_op
+WHERE rnk <= 2;
+
+-- with CTE
+WITH ranked_op AS (
+    SELECT name, dept, salary,
+    ROW_NUMBER() OVER (PARTITION BY dept ORDER BY Salary DESC) AS `rnk`
+    FROM Employee
+)
+SELECT * FROM ranked_op WHERE rnk <= 2;

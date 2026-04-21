@@ -1,0 +1,26 @@
+**DATE AND TIME FUNCTIONS**
+-- Commuting difference in 2 dates
+SELECT OrderID, OrderDate,
+DATEDIFF(CURDATE(),OrderDate) AS DateDifference
+FROM Orders;
+
+--DATE_ADD : Adds new Date column in the view only
+SELECT OrderID, OrderDate,
+DATE_ADD(OrderDate, INTERVAL 7 DAY) AS DeliveryDate
+FROM Orders;
+
+-- FILTER WRT DATE
+SELECT * FROM Orders
+WHERE OrderDate >= CURDATE() - Interval 30 DAY;
+
+-- Formatted Date
+SELECT OrderID, OrderDate,
+DATE_FORMAT(OrderDate, '%d-%m-%y') AS FormattedDate
+FROM Orders;
+
+-- Combined
+SELECT OrderID,
+DATE_FORMAT(OrderDate,'%d-%m-%y') AS OrderDate,
+DATEDIFF(CURDATE(),OrderDate) AS DateDiff,
+DATE_ADD(OrderDate, INTERVAL 7 DAY) AS DeliveryDate
+FROM Orders;
